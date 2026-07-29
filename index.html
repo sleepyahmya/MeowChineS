@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEOWCHINE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <div class="machine-wrapper">
+
+        
+        <div class="cabinet">
+            
+            <div class="lever">
+                <div class="lever-knob"><span class="paw-toes"></span></div>
+                <div class="lever-stick"></div>
+                <div class="lever-base"></div>
+            </div>
+
+            
+            <div class="marquee">
+                <div class="marquee-lights">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="marquee-title">
+                    <span class="title-text">MEOWCHINE</span>
+                    <span class="title-sub">✦ Spin, Purr, Win! ✦</span>
+                </div>
+            </div>
+
+            
+            <div class="cabinet-body">
+
+                
+                <div class="side-panel left">
+                    <div class="panel-stripe"></div>
+                    <div class="panel-stripe"></div>
+                    <div class="panel-stripe"></div>
+                </div>
+
+                
+                <div class="cabinet-center">
+
+
+
+                    
+                    <div class="reel-frame">
+                        <div class="frame-lights top-lights">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="frame-lights bottom-lights">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="frame-lights left-lights">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="frame-lights right-lights">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+
+                        
+                        <div class="reel-window">
+                            <div id="reaction" class="reaction" aria-hidden="true"></div>
+                            <div class="reels" aria-live="polite">
+                                <div class="reel" id="reel1"></div>
+                                <div class="reel-divider"></div>
+                                <div class="reel" id="reel2"></div>
+                                <div class="reel-divider"></div>
+                                <div class="reel" id="reel3"></div>
+                            </div>
+                            
+                            <div class="payline"></div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="stats-bar">
+                        <div class="stat">
+                            <span class="stat-label">STREAK</span>
+                            <span class="stat-value" id="win-streak">0 🔥</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">COINS</span>
+                            <span class="stat-value coin-value" id="coin-count">10</span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="result-display">
+                        <div class="result" id="result">Insert coin to play!</div>
+                    </div>
+
+                    
+                    <div class="control-panel">
+                        <div class="coin-slot-area">
+                            <div class="coin-slot-label">INSERT COIN</div>
+                            <div class="coin-slot">
+                                <div class="coin-slot-hole"></div>
+                            </div>
+                        </div>
+                        <button id="spin" type="button" class="spin-button">
+                            <span class="btn-label">🐾 SPIN</span>
+                        </button>
+                        <div class="credits-display">
+                            <div class="credits-label">BEST</div>
+                            <div class="credits-value" id="best-streak">0</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="coin-tray">
+                        <div class="tray-inner"></div>
+                    </div>
+
+                </div>
+
+                
+                <div class="side-panel right">
+                    <div class="panel-stripe"></div>
+                    <div class="panel-stripe"></div>
+                    <div class="panel-stripe"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        
+        <div class="cabinet-feet">
+            <div class="foot"></div>
+            <div class="foot"></div>
+        </div>
+
+        </div>
+    </div>
+
+    
+    <div id="confetti-container"></div>
+
+    
+    <div id="jackpot-overlay" class="jackpot-overlay">
+        <div class="jackpot-content">
+            <div class="jackpot-text">🌟 JACKPOT! 🌟</div>
+            <div class="jackpot-sub">THE CATS ARE CELEBRATING!</div>
+        </div>
+    </div>
+
+    
+
+    <script src="script.js" defer></script>
+    <audio id="happy-audio" src="cats/happy.mp3" preload="auto"></audio>
+    <audio id="laugh-audio" src="cats/laughing.mp3" preload="auto"></audio>
+</body>
+</html>
