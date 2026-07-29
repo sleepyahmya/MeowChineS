@@ -16,6 +16,7 @@ body {
     display: grid;
     place-items: center;
     padding: 20px 10px;
+    overflow-x: hidden;
 }
 
 
@@ -541,6 +542,22 @@ body {
     display: grid;
     place-items: center;
     box-shadow: inset 0 3px 8px rgba(0,0,0,0.8);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.coin-slot:hover {
+    transform: scale(1.05);
+    box-shadow: inset 0 3px 8px rgba(0,0,0,0.8), 0 0 10px rgba(255,215,0,0.35);
+}
+
+.coin-slot:focus-visible {
+    outline: 2px solid #ffd700;
+    outline-offset: 3px;
+}
+
+.coin-slot.coin-pulse {
+    animation: coin-slot-pulse 0.4s ease;
 }
 
 .coin-slot-hole {
@@ -850,6 +867,12 @@ body {
     100% { transform: scale(1); opacity: 1; }
 }
 
+@keyframes coin-slot-pulse {
+    0%   { transform: scale(1); box-shadow: inset 0 3px 8px rgba(0,0,0,0.8); }
+    50%  { transform: scale(1.12); box-shadow: inset 0 3px 8px rgba(0,0,0,0.8), 0 0 14px rgba(255,215,0,0.6); }
+    100% { transform: scale(1); box-shadow: inset 0 3px 8px rgba(0,0,0,0.8); }
+}
+
 @keyframes shake {
     0%   { transform: translateX(0); }
     25%  { transform: translateX(-5px); }
@@ -870,12 +893,41 @@ body {
 
 
 @media (max-width: 600px) {
-    .side-panel { width: 36px; }
-    .lever { right: -34px; }
-    .lever-knob { width: 42px; height: 42px; font-size: 1.2rem; }
-    .lever-stick { height: 90px; }
-    .reel { min-height: 130px; }
-    .reel img { width: 85px; height: 85px; }
-    .title-text { font-size: 1.8rem; }
-    .panel-stripe { width: 20px; }
+    body { padding: 10px 8px 20px; }
+    .page { width: 100%; }
+    .machine-wrapper { width: min(100%, 360px); }
+    .cabinet { border-radius: 14px 14px 0 0; }
+    .marquee { padding: 8px 10px 10px; }
+    .title-text { font-size: 1.7rem; letter-spacing: 0.2em; }
+    .title-sub { font-size: 0.7rem; }
+    .side-panel { width: 32px; padding: 12px 0; gap: 8px; }
+    .panel-stripe { width: 18px; height: 42px; }
+    .lever { right: -28px; top: 45%; }
+    .lever-knob { width: 38px; height: 38px; font-size: 1rem; }
+    .lever-stick { height: 74px; width: 10px; }
+    .lever-base { width: 24px; height: 14px; }
+    .reel { min-height: 120px; }
+    .reel img { width: 78px; height: 78px; }
+    .stats-bar { padding: 6px 8px; margin-bottom: 6px; }
+    .stat-label, .credits-label, .coin-slot-label { font-size: 0.5rem; }
+    .stat-value, .credits-value { font-size: 0.95rem; }
+    .result-display { margin-top: 8px; }
+    .result { height: 54px; font-size: 0.8rem; padding: 8px 10px; }
+    .control-panel { margin-top: 8px; padding: 10px 12px 12px; flex-direction: column; align-items: stretch; }
+    .coin-slot-area { align-self: center; }
+    .spin-button { max-width: none; width: 100%; font-size: 1.1rem; padding: 12px 10px; }
+    .coin-tray { margin-top: 8px; height: 26px; }
+    .cabinet-feet { padding: 0 24px; }
+    .foot { width: 46px; height: 22px; }
+    .reaction { width: 86px; height: 86px; right: 8px; top: 8px; }
+    .music-toggle { width: 42px; height: 42px; right: 12px; bottom: 12px; font-size: 1.2rem; }
+}
+
+@media (max-width: 360px) {
+    .machine-wrapper { width: min(100%, 320px); }
+    .title-text { font-size: 1.5rem; }
+    .reel { min-height: 110px; }
+    .reel img { width: 68px; height: 68px; }
+    .result { font-size: 0.72rem; }
+    .spin-button { font-size: 1rem; }
 }

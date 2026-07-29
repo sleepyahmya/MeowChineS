@@ -35,6 +35,8 @@ const bestStreakEl   = document.getElementById('best-streak');
 const confettiContainer = document.getElementById('confetti-container');
 const jackpotOverlay = document.getElementById('jackpot-overlay');
 const lever          = document.querySelector('.lever');
+const coinSlot       = document.getElementById('coin-slot');
+const musicToggle    = document.getElementById('music-toggle');
 
 let isSpinning    = false;
 let lossStreak    = 0;
@@ -131,7 +133,21 @@ function stopBgMusic() {
     if (musicNode) { clearTimeout(musicNode); musicNode = null; }
 }
 
+function setMusicButtonState() {
+    if (!musicToggle) return;
+    musicToggle.textContent = musicOn ? '♫' : '🔇';
+    musicToggle.setAttribute('aria-pressed', String(musicOn));
+}
 
+function toggleMusic() {
+    musicOn = !musicOn;
+    if (musicOn) {
+        startBgMusic();
+    } else {
+        stopBgMusic();
+    }
+    setMusicButtonState();
+}
 
 function getRandomSymbol() { return symbols[Math.floor(Math.random() * symbols.length)]; }
 
@@ -232,6 +248,18 @@ function playAudio(which) {
 function showResult(message, type) {
     resultText.innerHTML = message;
     resultText.className = 'result' + (type ? ` ${type}` : '');
+}
+
+function insertCoin() {
+    if (isSpinning) return;
+    coins++;
+    updateStats();
+    showResult('Coin inserted! +1 credit 🪙', 'win');
+    if (coinSlot) {
+        coinSlot.classList.remove('coin-pulse');
+        void coinSlot.offsetWidth;
+        coinSlot.classList.add('coin-pulse');
+    }
 }
 
 function spin() {
@@ -377,6 +405,30 @@ function spin() {
 
 spinButton.addEventListener('click', spin);
 lever.addEventListener('click', spin);
+if (coinSlot) {
+    coinSlot.addEventListener('click', insertCoin);
+    coinSlot.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            insertCoin();
+        }
+    });
+}
+if (musicToggle) {
+    musicToggle.addEventListener('click', toggleMusic);
+}
+
+document.addEventListener('keydown', (event) => {
+    if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
+        const target = event.target;
+        if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+        if (target && target.closest('button')) return;
+        event.preventDefault();
+        spin();
+    }
+});
+
 reels.forEach(r => setReelSymbol(r, getRandomSymbol()));
 updateStats();
+setMusicButtonState();
 startIdleTimer();

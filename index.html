@@ -99,7 +99,7 @@
                     <div class="control-panel">
                         <div class="coin-slot-area">
                             <div class="coin-slot-label">INSERT COIN</div>
-                            <div class="coin-slot">
+                            <div id="coin-slot" class="coin-slot" role="button" tabindex="0" aria-label="Insert a coin">
                                 <div class="coin-slot-hole"></div>
                             </div>
                         </div>
@@ -151,6 +151,8 @@
     </div>
 
     
+
+    <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle background music" aria-pressed="false">♫</button>
 
     <script src="script.js" defer></script>
     <audio id="happy-audio" src="cats/happy.mp3" preload="auto"></audio>
